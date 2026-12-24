@@ -1,0 +1,40 @@
+name: HSLL contract tests
+
+on:
+  pull_request:
+    paths:
+      - "hsll_os/**"
+      - "tests/**"
+      - ".github/workflows/contracts.yml"
+  push:
+    branches:
+      - main
+      - "feat/**"
+    paths:
+      - "hsll_os/**"
+      - "tests/**"
+      - ".github/workflows/contracts.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hsll-contracts-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  contracts:
+    name: Python contract tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile modules
+        run: python -m compileall -q hsll_os tests
+      - name: Run contract tests
+        run: python -m unittest discover -s tests -v
