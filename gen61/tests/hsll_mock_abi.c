@@ -2,7 +2,7 @@
 #include <string.h>
 static hsll_status_t clk(void*p,hsll_clock_t*o){hsll_mock_abi_t*m=p;if(m->fail_clock)return m->fail_clock;*o=m->now;return HSLL_OK;}
 static hsll_status_t perm(void*p,uint32_t r,uint32_t*g){hsll_mock_abi_t*m=p;(void)r;if(m->fail_permission)return m->fail_permission;*g=m->permissions;return HSLL_OK;}
-static hsll_status_t opn(void*p,hsll_session_t*s){hsll_mock_abi_t*m=p;if(m->fail_open)return m->fail_open;*s=++m->next_session;m->opens++;return HSLL_OK;}
+static hsll_status_t opn(void*p,hsll_session_t*s){hsll_mock_abi_t*m=p;if(m->fail_open){if(m->partial_open)*s=++m->next_session;return m->fail_open;}*s=++m->next_session;m->opens++;return HSLL_OK;}
 static hsll_status_t cls(void*p,hsll_session_t s){hsll_mock_abi_t*m=p;(void)s;if(m->fail_close)return m->fail_close;m->closes++;return HSLL_OK;}
 static hsll_status_t cam(void*p,hsll_session_t s,const hsll_roi_t*r,hsll_optical_t*o){hsll_mock_abi_t*m=p;(void)s;(void)r;if(m->fail_camera)return m->fail_camera;m->camera_calls++;*o=m->optical;return HSLL_OK;}
 static hsll_status_t wr(void*p,hsll_session_t s,const hsll_record_t*r){hsll_mock_abi_t*m=p;(void)s;if(m->fail_write)return m->fail_write;m->writes++;m->last_written=*r;return HSLL_OK;}
