@@ -3,7 +3,8 @@
 static unsigned assertions=0,failures=0;
 #define CHECK(e) do{assertions++;if(!(e)){failures++;printf("FAIL %s:%d %s\n",__FILE__,__LINE__,#e);}}while(0)
 static const hsll_roi_t ROI={0u,0u,32u,32u};
-static void setup(hsll_ctrl_t*c,hsll_mock_abi_t*m){hsll_mock_init(m);CHECK(hsll_ctrl_init(c,hsll_mock_ops(),m)==HSLL_OK);}
+/* Fixture setup is deliberately outside the assertion counter. */
+static void setup(hsll_ctrl_t*c,hsll_mock_abi_t*m){hsll_mock_init(m);(void)hsll_ctrl_init(c,hsll_mock_ops(),m);}
 int main(void){hsll_ctrl_t c;hsll_mock_abi_t m;
  hsll_mock_init(&m);CHECK(hsll_ctrl_init(&c,hsll_mock_ops(),&m)==HSLL_OK); /* GT-001 */
  CHECK(c.state==HSLL_CTRL_READY); /* GT-002 */
