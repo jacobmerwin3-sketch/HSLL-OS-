@@ -1,10 +1,14 @@
 # HSLL-OS
 
-HSLL-OS is the contract and orchestration foundation for the user's HSLL cloud system.
+HSLL-OS is the contract and orchestration foundation for the user's hybrid, local-first HSLL system.
 
-## Binding deployment rule
+## Binding architecture rule
 
-**Strict cloud-only. No Pixel installation, APK, sideload, local daemon, background sensor service, local relay, camera/microphone capture, or Android permission bypass.** Ingest only through provider-authorized cloud APIs or user-selected cloud exports. If a source is not available through an authorized cloud path, report it as unavailable; never invent or simulate it.
+**Hybrid, device-specific, local-first intelligence with secure HSLL cloud coordination.** Each enrolled device must expose only its discovered, supported capabilities under explicit owner grants. Prefer local processing for authorized device observations; send only purpose-minimized, approved outputs to HSLL cloud. Cloud-provider ingestion remains supported where appropriate.
+
+The architecture does not authorize automatic installation, private Android APIs, permission bypass, hidden collection, or remote modification of Google's protected Pixel AI components. Camera and microphone remain separate, default-off, user-started capabilities with visible OS indicators and a stop control. Unsupported or unauthorized sources must be marked unavailable, never fabricated.
+
+See [HSLL Hybrid Local-First Architecture Decision](architecture/HSLL-HYBRID-LOCAL-FIRST-DECISION.md).
 
 ## Repository status
 
@@ -18,8 +22,8 @@ Do not execute the notebook as a production runtime. Migrate reusable, reviewed 
 
 ## Current implementation
 
-- `hsll_os/contracts.py`: strict consent and cloud-observation data contracts.
-- `tests/test_contracts.py`: synthetic tests for tenant/provider/scope isolation, revocation, expiry, provenance timestamps, invalid values, and local-device rejection.
+- `hsll_os/contracts.py`: consent, device-enrollment, cloud and device-observation data contracts.
+- `tests/test_contracts.py`: synthetic tests for tenant/provider/scope isolation, revocation, expiry, provenance timestamps, invalid values, and device grant, capability, provenance and revocation validation.
 
 Run tests with Python 3.12 or newer:
 
