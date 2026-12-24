@@ -27,9 +27,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: android-actions/setup-android@v3
-      - name: Install pinned NDK
-        run: sdkmanager "ndk;27.2.12479018"
+      - name: Set up Android SDK and pinned NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ndk;27.2.12479018
       - name: Configure arm64-v8a
         run: |
           cmake -S gen61 -B build/android-arm64 \
