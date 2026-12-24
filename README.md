@@ -1,10 +1,19 @@
 # HSLL-OS
 
-HSLL-OS is the contract and orchestration foundation for the user's HSLL cloud system.
+HSLL-OS is the contract and orchestration foundation for the user's HSLL hybrid device + cloud system.
 
-## Binding deployment rule
+## Binding architecture decision
 
-**Strict cloud-only. No Pixel installation, APK, sideload, local daemon, background sensor service, local relay, camera/microphone capture, or Android permission bypass.** Ingest only through provider-authorized cloud APIs or user-selected cloud exports. If a source is not available through an authorized cloud path, report it as unavailable; never invent or simulate it.
+**Hybrid, device-specific, owner-controlled architecture.** The canonical decision is maintained in the top-level `hsll` repository at `architecture/PIXEL-INDIVIDUAL-DEVICE-INTELLIGENCE-AND-RELAY.md`.
+
+- Cloud services remain cloud-hosted and use provider-authorized APIs or user-selected cloud exports.
+- An individually enrolled Pixel may contribute supported device-side observations only through a separately built, owner-approved integration using public Android/Pixel APIs and explicit OS permissions plus purpose-bound HSLL grants.
+- Device-local processing is preferred where supported. Only approved, minimized outputs may cross the secure cloud relay.
+- If no supported, explicitly authorized device-side or provider-cloud path exists, the source is unavailable. Never fabricate or simulate a live source.
+- No private Android APIs, permission bypass, covert capture, hidden telemetry, or remote modification of Google's protected Pixel/AICore components.
+- Camera and microphone remain separate, default-off capabilities requiring specific authorization and visible operation.
+
+The former blanket strict-cloud-only prohibition is superseded. Cloud-only behavior remains the default for sources without an authorized device adapter.
 
 ## Repository status
 
@@ -18,8 +27,10 @@ Do not execute the notebook as a production runtime. Migrate reusable, reviewed 
 
 ## Current implementation
 
-- `hsll_os/contracts.py`: strict consent and cloud-observation data contracts.
-- `tests/test_contracts.py`: synthetic tests for tenant/provider/scope isolation, revocation, expiry, provenance timestamps, invalid values, and local-device rejection.
+- `hsll_os/contracts.py`: consent and cloud-observation data contracts.
+- `tests/test_contracts.py`: synthetic tests for tenant/provider/scope isolation, revocation, expiry, provenance timestamps, invalid values, and current source restrictions.
+
+The next contract milestone is to add a distinct, enumerated `pixel_companion` source kind bound to enrolled device identity, owner/tenant, per-signal grant, purpose, processing location, source timestamps, evidence class, and replay protection. Do not weaken existing provider-cloud validation. Tests must cover valid synthetic device observations and denial, expiry, revocation, unknown-device, and replay cases.
 
 Run tests with Python 3.12 or newer:
 
@@ -27,4 +38,6 @@ Run tests with Python 3.12 or newer:
 python -m unittest discover -s tests -v
 ```
 
-Cryptographic key custody, encryption-at-rest, identity verification, durable audit, and production persistence must use the HSE cloud runtime. This repository does not implement custom cryptography or connect to devices.
+Cryptographic key custody, encryption-at-rest, identity verification, durable audit, and production persistence belong in the HSE cloud runtime. This repository does not implement custom cryptography or establish a live device connection.
+
+A passing contract test is not evidence of physical Pixel validation or production deployment.
