@@ -4,7 +4,9 @@ HSLL-OS is the contract and orchestration foundation for the user's HSLL cloud s
 
 ## Binding deployment rule
 
-**Strict cloud-only. No Pixel installation, APK, sideload, local daemon, background sensor service, local relay, camera/microphone capture, or Android permission bypass.** Ingest only through provider-authorized cloud APIs or user-selected cloud exports. If a source is not available through an authorized cloud path, report it as unavailable; never invent or simulate it.
+**HYBRID, DEVICE-SPECIFIC ARCHITECTURE.** The HSLL cloud remains the owner-controlled coordination and security plane. A separately enrolled Pixel-side integration may provide supported device observations only after explicit OS permission, purpose-bound owner consent, per-device capability discovery, and security review. Prefer local processing; send only minimized, approved outputs to the cloud. Do not modify Google's proprietary Pixel AI or bypass Android controls.
+
+Cloud-only provider APIs and user-selected exports remain supported. If a source has no supported, authorized path, report it as unavailable; never invent or simulate a live feed. Camera and microphone are separate, default-off capabilities with visible indicators and an immediate stop control.
 
 ## Repository status
 
@@ -27,4 +29,4 @@ Run tests with Python 3.12 or newer:
 python -m unittest discover -s tests -v
 ```
 
-Cryptographic key custody, encryption-at-rest, identity verification, durable audit, and production persistence must use the HSE cloud runtime. This repository does not implement custom cryptography or connect to devices.
+Cryptographic key custody, encryption-at-rest, identity verification, durable audit, and production persistence must use the HSE cloud runtime. This repository does not implement custom cryptography or connect to devices. Any future device adapter must be separate, permissioned, capability-discovered, provenance-preserving, and independently validated before use.
