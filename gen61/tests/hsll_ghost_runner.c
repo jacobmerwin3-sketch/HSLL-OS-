@@ -27,5 +27,7 @@ int main(void){hsll_ctrl_t c;hsll_mock_abi_t m;
  setup(&c,&m);m.fail_write=HSLL_E_WRITE;(void)hsll_ctrl_step(&c,&ROI);m.fail_write=HSLL_OK;m.now.monotonic_ms+=HSLL_RECORD_TTL_MS;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_EXPIRED); /* GT-020 */
  setup(&c,&m);m.fail_write=HSLL_E_WRITE;(void)hsll_ctrl_step(&c,&ROI);m.fail_write=HSLL_OK;m.now.monotonic_ms++;m.now.wall_ms+=HSLL_RECORD_TTL_MS;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_EXPIRED); /* GT-021 */
  setup(&c,&m);(void)hsll_ctrl_step(&c,&ROI);CHECK(hsll_ctrl_stop(&c)==HSLL_OK&&m.closes==1u&&c.state==HSLL_CTRL_STOPPED); /* GT-022 */
- printf("Ghost Tests: %u/22 assertions; failures=%u\n",assertions,failures);
+ setup(&c,&m);(void)hsll_ctrl_step(&c,&ROI);m.permissions=0u;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_PERMISSION&&m.closes==1u&&c.state==HSLL_CTRL_READY&&c.session==0u); /* GT-023 */
+ setup(&c,&m);(void)hsll_ctrl_step(&c,&ROI);m.permissions=0u;m.fail_close=HSLL_E_SESSION;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_SESSION&&c.state==HSLL_CTRL_FAULTED&&c.session==0u); /* GT-024 */
+ printf("Ghost Tests: %u/24 assertions; failures=%u\n",assertions,failures);
  return failures?1:0;}

@@ -9,7 +9,7 @@ on:
 
 jobs:
   host-ghost:
-    name: Host C99 Ghost Tests (22 assertions)
+    name: Host C99 Ghost Tests (24 assertions)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
