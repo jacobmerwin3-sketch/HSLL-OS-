@@ -1,7 +1,7 @@
 #include "hsll_mock_abi.h"
 #include <stdio.h>
 static unsigned assertions=0,failures=0;
-#define CHECK(e) do{assertions++;if(!(e)){failures++;printf("FAIL %s:%d %s\\n",__FILE__,__LINE__,#e);}}while(0)
+#define CHECK(e) do{assertions++;if(!(e)){failures++;printf("FAIL %s:%d %s\n",__FILE__,__LINE__,#e);}}while(0)
 static const hsll_roi_t ROI={0u,0u,32u,32u};
 static void setup(hsll_ctrl_t*c,hsll_mock_abi_t*m){hsll_mock_init(m);(void)hsll_ctrl_init(c,hsll_mock_ops(),m);}
 int main(void){hsll_ctrl_t c;hsll_mock_abi_t m;
@@ -27,5 +27,5 @@ int main(void){hsll_ctrl_t c;hsll_mock_abi_t m;
  setup(&c,&m);m.fail_write=HSLL_E_WRITE;(void)hsll_ctrl_step(&c,&ROI);m.fail_write=HSLL_OK;m.now.monotonic_ms+=HSLL_RECORD_TTL_MS;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_EXPIRED); /* GT-020 */
  setup(&c,&m);m.fail_write=HSLL_E_WRITE;(void)hsll_ctrl_step(&c,&ROI);m.fail_write=HSLL_OK;m.now.monotonic_ms++;m.now.wall_ms+=HSLL_RECORD_TTL_MS;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_EXPIRED); /* GT-021 */
  setup(&c,&m);(void)hsll_ctrl_step(&c,&ROI);CHECK(hsll_ctrl_stop(&c)==HSLL_OK&&m.closes==1u&&c.state==HSLL_CTRL_STOPPED); /* GT-022 */
- printf("Ghost Tests: %u/22 assertions; failures=%u\\n",assertions,failures);
+ printf("Ghost Tests: %u/22 assertions; failures=%u\n",assertions,failures);
  return failures?1:0;}
