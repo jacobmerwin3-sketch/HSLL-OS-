@@ -16,7 +16,7 @@ int main(void){hsll_ctrl_t c;hsll_mock_abi_t m;
  setup(&c,&m);m.fail_permission=HSLL_E_PERMISSION;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_PERMISSION); /* GT-009 */
  setup(&c,&m);m.fail_clock=HSLL_E_CLOCK;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_CLOCK); /* GT-010 */
  setup(&c,&m);(void)hsll_ctrl_step(&c,&ROI);m.now.monotonic_ms--;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_CLOCK); /* GT-011 */
- setup(&c,&m);m.fail_open=HSLL_E_SESSION;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_SESSION); /* GT-012 */
+ setup(&c,&m);m.fail_open=HSLL_E_SESSION;m.partial_open=1u;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_SESSION&&m.closes==1u); /* GT-012 */
  setup(&c,&m);m.fail_camera=HSLL_E_SENSOR;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_SENSOR); /* GT-013 */
  setup(&c,&m);m.optical.green_milli=1000001u;CHECK(hsll_ctrl_step(&c,&ROI)==HSLL_E_SENSOR); /* GT-014 */
  setup(&c,&m);{hsll_roi_t bad={0u,0u,0u,2u};CHECK(hsll_ctrl_step(&c,&bad)==HSLL_E_ARGUMENT);} /* GT-015 */
