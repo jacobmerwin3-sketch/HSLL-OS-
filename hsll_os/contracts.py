@@ -184,6 +184,8 @@ class DeviceObservation:
         received = _aware_utc(self.received_at, "received_at")
         if observed > received + MAX_CLOCK_SKEW:
             raise ContractError("observed_at exceeds allowed clock skew")
+        if self.value is None:
+            raise ContractError("unavailable values must be omitted, not encoded as null")
         _validate_value(self.value)
 
 
