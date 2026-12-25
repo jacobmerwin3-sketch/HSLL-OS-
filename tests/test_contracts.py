@@ -72,3 +72,87 @@ class CloudOnlyContractTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+
+class PixelCompanionContractTests(unittest.TestCase):
+    def setUp(self):
+        from hsll_os.contracts import (
+            DeviceConsentGrant, PixelCompanionObservation, PIXEL_COMPANION_SOURCE_KIND,
+        )
+        self.now = datetime(2026, 12, 24, 12, tzinfo=timezone.utc)
+        self.grant = DeviceConsentGrant(
+            grant_id="device-grant-001", tenant_id="tenant-a", owner_subject="owner-a",
+            device_id="pixel-enrolled-001",
+            scopes=frozenset({"observations:write"}),
+            purposes=frozenset({"bio-envio-local"}),
+            data_categories=frozenset({"activity_summary"}),
+            expires_at=self.now + timedelta(hours=1),
+        )
+        self.observation = PixelCompanionObservation(
+            event_id="pixel-event-00000001", tenant_id="tenant-a", owner_subject="owner-a",
+            device_id="pixel-enrolled-001", source="owner-authorized-pixel-adapter",
+            source_kind=PIXEL_COMPANION_SOURCE_KIND, metric="step_count", unit="count",
+            value=125, observed_at=self.now - timedelta(minutes=1), received_at=self.now,
+            evidence_class="measured", freshness="current", grant_id="device-grant-001",
+            purpose="bio-envio-local", data_category="activity_summary",
+            processing_location="device_local", nonce="nonce-pixel-event-0001",
+        )
+
+    def test_valid_enrolled_device_observation_passes(self):
+        from hsll_os.contracts import authorize_pixel_observation
+        authorize_pixel_observation(self.grant, self.observation, now=self.now)
+
+    def test_unknown_device_and_wrong_owner_are_rejected(self):
+        from hsll_os.contracts import authorize_pixel_observation
+        for observation in (
+            replace(self.observation, device_id="unknown-device"),
+            replace(self.observation, owner_subject="other-owner"),
+        ):
+            with self.subTest(observation=observation):
+                with self.assertRaises(ContractError):
+                    authorize_pixel_observation(self.grant, observation, now=self.now)
+
+    def test_tenant_grant_purpose_category_and_scope_are_bound(self):
+        from hsll_os.contracts import authorize_pixel_observation
+        for grant in (
+            replace(self.grant, tenant_id="tenant-b"),
+            replace(self.grant, grant_id="other-grant"),
+            replace(self.grant, purposes=frozenset({"other-purpose"})),
+            replace(self.grant, data_categories=frozenset({"other-category"})),
+            replace(self.grant, scopes=frozenset()),
+        ):
+            with self.subTest(grant=grant):
+                with self.assertRaises(ContractError):
+                    authorize_pixel_observation(grant, self.observation, now=self.now)
+
+    def test_revoked_and_expired_device_grants_are_rejected(self):
+        from hsll_os.contracts import authorize_pixel_observation
+        for grant in (
+            replace(self.grant, status="revoked"),
+            replace(self.grant, expires_at=self.now),
+        ):
+            with self.subTest(grant=grant):
+                with self.assertRaises(ContractError):
+                    authorize_pixel_observation(grant, self.observation, now=self.now)
+
+    def test_source_kind_nonce_and_processing_location_are_required(self):
+        from hsll_os.contracts import PixelCompanionObservation
+        for changes in (
+            {"source_kind": "provider_cloud_api"},
+            {"nonce": ""},
+            {"processing_location": "unknown"},
+        ):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ContractError):
+                    replace(self.observation, **changes)
+
+    def test_bad_timestamps_and_nonfinite_values_are_rejected(self):
+        for changes in (
+            {"observed_at": datetime(2026, 12, 24, 11)},
+            {"observed_at": self.now + timedelta(seconds=1)},
+            {"value": float("nan")},
+        ):
+            with self.subTest(changes=changes):
+                with self.assertRaises(ContractError):
+                    replace(self.observation, **changes)
