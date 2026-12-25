@@ -1,0 +1,41 @@
+name: GEN61 C99 validation
+on:
+  push:
+    branches: [gen61-autopulse-c99]
+    paths: ["gen61/**", ".github/workflows/gen61.yml"]
+  pull_request:
+    paths: ["gen61/**", ".github/workflows/gen61.yml"]
+  workflow_dispatch:
+
+jobs:
+  host-ghost:
+    name: Host C99 Ghost Tests (24 assertions)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure host build
+        run: cmake -S gen61 -B build/gen61 -DCMAKE_BUILD_TYPE=Release
+      - name: Compile with warnings as errors
+        run: cmake --build build/gen61 --parallel
+      - name: Execute Ghost runner and CTest
+        run: |
+          ./build/gen61/hsll_ghost_runner
+          ctest --test-dir build/gen61 --output-on-failure
+
+  android-arm64-cross-compile:
+    name: Android ARM64 NDK cross-compile (not device execution)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Android SDK and pinned NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ndk;27.2.12479018
+      - name: Configure arm64-v8a
+        run: |
+          cmake -S gen61 -B build/android-arm64 \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/27.2.12479018/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-26 \
+            -DCMAKE_BUILD_TYPE=Release
+      - name: Build production controller for Android ARM64
+        run: cmake --build build/android-arm64 --target hsll_controller --parallel
