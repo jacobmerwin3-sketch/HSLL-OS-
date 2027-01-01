@@ -41,3 +41,8 @@ python -m unittest discover -s tests -v
 Cryptographic key custody, encryption-at-rest, identity verification, durable audit, and production persistence belong in the HSE cloud runtime. This repository does not implement custom cryptography or establish a live device connection.
 
 A passing contract test is not evidence of physical Pixel validation or production deployment.
+
+
+## Collaboration
+
+Interested in technical review or professional collaboration? See [COLLABORATION.md](COLLABORATION.md) for the project overview, current boundaries, and contact route.
