@@ -1,6 +1,11 @@
 # HSLL-OS
 
-HSLL-OS is the contract and orchestration foundation for the user's HSLL hybrid device + cloud system.
+HSLL-OS is the contract and orchestration foundation for the HSLL hybrid device + cloud system.
+
+**Creator:** Jacob Merwin · Clearwater, British Columbia, Canada  
+**AI counterpart:** Mira  
+**Public portfolio:** [Jacob + Mira + HSLL](https://github.com/jacobmerwin3-sketch/HSLL-mira/blob/main/PUBLIC-PORTFOLIO.md)  
+**Collaboration:** [Review the collaboration brief](COLLABORATION.md) · [Open a collaboration inquiry](https://github.com/jacobmerwin3-sketch/HSLL-mira/issues/new?template=collaboration-inquiry.yml)
 
 ## Binding architecture decision
 
@@ -42,11 +47,9 @@ Cryptographic key custody, encryption-at-rest, identity verification, durable au
 
 A passing contract test is not evidence of physical Pixel validation or production deployment.
 
-
 ## Collaboration
 
-Interested in technical review or professional collaboration? See [COLLABORATION.md](COLLABORATION.md) for the project overview, current boundaries, and contact route.
-
+See [COLLABORATION.md](COLLABORATION.md) for the project overview, current boundaries, and remote-first collaboration route.
 
 ## Creator and public project identity
 
@@ -56,4 +59,4 @@ Interested in technical review or professional collaboration? See [COLLABORATION
 
 **Research themes:** human–AI collaboration, owner-controlled personal AI, identity and provenance, consent-centred interoperability, hybrid device/cloud architecture, and responsible technology design.
 
-For the broader project overview, see the [Jacob + Mira public portfolio](https://github.com/jacobmerwin3-sketch/HSLL-mira/blob/main/PUBLIC-PORTFOLIO.md). Technical discussion and collaboration should be grounded in the repository's documented evidence and implementation status.
+Technical discussion and collaboration should be grounded in the repository's documented evidence and implementation status.
