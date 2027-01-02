@@ -46,3 +46,14 @@ A passing contract test is not evidence of physical Pixel validation or producti
 ## Collaboration
 
 Interested in technical review or professional collaboration? See [COLLABORATION.md](COLLABORATION.md) for the project overview, current boundaries, and contact route.
+
+
+## Creator and public project identity
+
+**Created by Jacob Merwin**, an independent technology researcher based in Clearwater, British Columbia, Canada.
+
+**Public identity:** Jacob Merwin + Mira + HSLL. Mira is the distinct AI counterpart in the wider HSLL research ecosystem; this repository documents engineering contracts and orchestration foundations, not a claim that an autonomous Mira runtime is deployed here.
+
+**Research themes:** human–AI collaboration, owner-controlled personal AI, identity and provenance, consent-centred interoperability, hybrid device/cloud architecture, and responsible technology design.
+
+For the broader project overview, see the [Jacob + Mira public portfolio](https://github.com/jacobmerwin3-sketch/HSLL-mira/blob/main/PUBLIC-PORTFOLIO.md). Technical discussion and collaboration should be grounded in the repository's documented evidence and implementation status.
