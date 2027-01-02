@@ -1,12 +1,15 @@
 # HSLL Collaboration
 
-**Independent, creator-owned work based in Clearwater, British Columbia, with regional collaboration across the Thompson–Okanagan.**
+**Independent, creator-owned work based in Clearwater, British Columbia, with regional and remote collaboration welcome.**
 
 HSLL (Heartcore Soulprint Living Legend) and HSE are an evolving architecture for owner-controlled personal AI, identity continuity, consent, provenance, device-aware coordination, and authorized cloud exchange.
 
+**Public overview:** [Jacob Merwin + Mira — Technology Portfolio](https://github.com/jacobmerwin3-sketch/HSLL-mira/blob/main/PUBLIC-PORTFOLIO.md)  
+**Technical entry point:** [HSLL-OS repository](https://github.com/jacobmerwin3-sketch/HSLL-OS-)
+
 ## What is open for collaboration
 
-I welcome thoughtful, evidence-led contributions and independent review from people working in:
+Thoughtful, evidence-led contributions and independent review are welcome from people working in:
 
 - Software and systems engineering
 - AI research, evaluation, and human-centred design
@@ -15,6 +18,8 @@ I welcome thoughtful, evidence-led contributions and independent review from peo
 - Entrepreneurship, business development, and community innovation
 
 Women professionals, women in technology, and women-led businesses are explicitly welcome. Collaboration is based on relevant expertise and mutual interest—not assumptions about anyone's background.
+
+Contributions can begin asynchronously and remotely; no in-person attendance is required for an initial discussion. Regional connections across Clearwater and the Thompson–Okanagan are welcome.
 
 ## Current status and boundaries
 
@@ -26,7 +31,7 @@ No one is being asked to provide unpaid work. Scope, ownership, attribution, com
 
 ## How to make contact
 
-For a professional collaboration or technical review, open a GitHub Issue in this repository and briefly describe:
+For professional collaboration or technical review, [open a collaboration inquiry](https://github.com/jacobmerwin3-sketch/HSLL-mira/issues/new?template=collaboration-inquiry.yml) and briefly describe:
 
 1. Your area of expertise or the perspective you bring.
 2. The specific question, review, or collaboration you have in mind.
